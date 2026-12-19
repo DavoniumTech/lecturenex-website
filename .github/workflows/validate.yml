@@ -14,19 +14,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check inline JavaScript syntax and required language entries
+      - name: Validate inline JavaScript and website essentials
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
           if (!scripts.length) throw new Error('No inline application script found');
           for (const match of scripts) new Function(match[1]);
-          for (const code of ['name:"English"', 'name:"Hausa"', 'name:"العربية"', 'name:"Español"', 'name:"Français"', 'name:"简体中文"']) {
-            if (!html.includes(code)) throw new Error('Missing language: ' + code);
+          for (const code of ['value="en"', 'value="ha"', 'value="ar"', 'value="es"', 'value="fr"', 'value="zh"']) {
+            if (!html.includes(code)) throw new Error('Missing language selector option: ' + code);
           }
-          for (const route of ['privacy','terms','cookies','security','contact','feedback']) {
-            if (!html.includes(route)) throw new Error('Missing page route: ' + route);
+          for (const required of ['id="features"', 'id="how"', 'id="technology"', 'id="plans"', 'id="faq"', 'id="about"', 'id="privacy"', 'id="contact"', 'prefers-reduced-motion', 'LECTURENEX']) {
+            if (!html.includes(required)) throw new Error('Missing website feature: ' + required);
           }
-          console.log('Inline JavaScript syntax and six-language/page checks passed.');
+          console.log('JavaScript syntax, six language options and key website sections passed.');
           NODE
