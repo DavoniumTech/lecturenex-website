@@ -1,22 +1,52 @@
-# LECTURENEX — Official Website
+# LECTURENEX — Official Marketing Website
 
-The public product website for **LECTURENEX — Your Academic Workspace**, developed by Davonium Technologies.
+The public marketing website for **LECTURENEX — Your Academic Workspace**, developed by Davonium Technologies.
 
-## Languages
+## Domains
 
-The site includes English, Hausa, Arabic, Spanish, French and Simplified Chinese. The language selector updates the full public-site interface and remembers the visitor's preference locally. Arabic uses right-to-left document direction.
+- Marketing website: https://www.lecturenex.davoniumtech.com/
+- Academic workspace application: https://lecturenex.davoniumtech.com/
 
-## Pages
+These are separate destinations. All **Open workspace** calls to action must point to the application host, not back to the marketing website.
 
-- Home
-- Features
-- About
-- Privacy Policy
-- Terms of Service
-- Cookie Policy
-- Data & Security
-- Contact & Support
-- Feedback
+## Website experience
+
+The marketing website is a single long-form page with anchored sections:
+
+- Home and product introduction
+- Academic workflow and features
+- How it works
+- Academic support and responsible AI use
+- Free, Pro and Extended Pro plan overview
+- Frequently asked questions
+- About LECTURENEX
+- Contact and support
+
+Privacy, terms and browser-storage documentation are separate standalone pages:
+
+- `/privacy.html`
+- `/terms.html`
+- `/cookies.html`
+
+## Languages and accessibility
+
+The interface includes English, Hausa, Arabic, Spanish, French and Simplified Chinese. Arabic switches the document to right-to-left direction. The site uses system fonts, responsive CSS, keyboard focus states and reduced-motion support.
+
+## Installable website (PWA)
+
+The site includes a web app manifest, install icons, a service worker and a small offline cache for the website shell and documentation pages. Visitors can use **Install app** when their browser supports installation. AI generation and the separate academic workspace still require internet access.
+
+## Deployment
+
+This is a static website intended for Cloudflare Pages.
+
+- Framework preset: None
+- Build command: leave blank
+- Build output directory: `/`
+- Root directory: `/`
+- Production branch: `main`
+
+The marketing site is hosted on the `www` subdomain. Keep the academic application on the non-`www` host.
 
 ## Contact
 
@@ -24,26 +54,15 @@ The site includes English, Hausa, Arabic, Spanish, French and Simplified Chinese
 - WhatsApp: +234 802 202 7903
 - Email: support@davoniumtech.com
 
-## Deployment
+## Policy review
 
-This is a lightweight static website. It can be deployed to Cloudflare Pages using the GitHub repository.
+The public website policies describe the marketing website and distinguish it from the academic application. Before public launch, review the policy wording against the final hosting configuration and the application's actual data practices. The website policy pages are not a substitute for the application's in-app privacy notice or legal advice.
 
-Recommended Cloudflare Pages settings:
-- Framework preset: None
-- Build command: leave blank
-- Build output directory: /
-- Root directory: /
-
-Connect the production custom domain only after adding the required DNS record in the domain's DNS provider.
-
-## Important policy review
-
-The policy pages currently describe this public static website and deliberately distinguish it from the LECTURENEX application. Before public launch, review the wording against the final hosting configuration and the application's actual data practices. Do not treat the website policy pages as the application's privacy policy or legal advice.
-
-## Quality checks before launch
+## Final release checks
 
 - Verify all six translations with fluent speakers.
-- Test the site on mobile, tablet and desktop.
-- Check all contact links and the app link.
-- Confirm HTTPS and custom-domain configuration.
-- Add an appropriate social sharing image and favicon when the official brand assets are available.
+- Test all anchor navigation and standalone policy links.
+- Test install and offline behaviour on Android Chrome and iOS Safari.
+- Test mobile, tablet and desktop layouts.
+- Verify the app link opens the non-`www` academic application.
+- Confirm HTTPS, canonical URL, sitemap and Cloudflare Pages production deployment.
