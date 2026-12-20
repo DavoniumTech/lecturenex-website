@@ -1,5 +1,5 @@
-const CACHE="lecturenex-site-v2";
-const SHELL=["/","/index.html","/experience.css?v=2","/manifest.webmanifest","/favicon.svg","/icon-192.svg","/icon-512.svg","/privacy.html","/terms.html","/cookies.html"];
+const CACHE="lecturenex-site-v3";
+const SHELL=["/","/index.html","/experience.css?v=3","/manifest.webmanifest","/favicon.svg","/icon-192.svg","/icon-512.svg","/privacy.html","/terms.html","/cookies.html"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
