@@ -28,7 +28,7 @@ jobs:
           for (const required of ['id="home"', 'id="features"', 'id="how"', 'id="technology"', 'id="plans"', 'id="faq"', 'id="about"', 'id="resources"', 'id="contact"', 'id="install"', '/privacy.html', '/terms.html', '/cookies.html', '/manifest.webmanifest', '/sw.js', 'LECTURENEX']) {
             if (!html.includes(required)) throw new Error('Missing website feature: ' + required);
           }
-          for (const feature of ['Assessment Marking Studio', 'Course Alignment Checker', 'Research Evidence Assistant', 'Advanced Academic Analytics', 'Voice-Guided Workspace', 'Extended Pro']) {
+          for (const feature of ['Core academic workspace', 'English AI generation', 'Available academic organisation tools', 'Daily usage allowance shown in the app', 'Additional supported AI output languages', 'Expanded usage entitlements, subject to current plan rules', 'Additional premium capabilities as enabled in the app']) {
             if (!html.includes(feature)) throw new Error('Missing plan feature: ' + feature);
           }
           if (!html.includes('href="https://lecturenex.davoniumtech.com/"')) throw new Error('Workspace CTA must point to the application domain');
