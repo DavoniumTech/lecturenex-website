@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate scripts, single-page sections, links and PWA files
+      - name: Validate scripts, links, plan content and PWA
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -25,17 +25,27 @@ jobs:
           for (const code of ['value="en"', 'value="ha"', 'value="ar"', 'value="es"', 'value="fr"', 'value="zh"']) {
             if (!html.includes(code)) throw new Error('Missing language selector option: ' + code);
           }
-          for (const required of ['id="home"', 'id="features"', 'id="how"', 'id="technology"', 'id="plans"', 'id="faq"', 'id="about"', 'id="resources"', 'id="contact"', 'id="install"', '/privacy.html', '/terms.html', '/cookies.html', '/manifest.webmanifest', '/sw.js', 'prefers-reduced-motion', 'LECTURENEX']) {
+          for (const required of ['id="home"', 'id="features"', 'id="how"', 'id="technology"', 'id="plans"', 'id="faq"', 'id="about"', 'id="resources"', 'id="contact"', 'id="install"', '/privacy.html', '/terms.html', '/cookies.html', '/manifest.webmanifest', '/sw.js', 'LECTURENEX']) {
             if (!html.includes(required)) throw new Error('Missing website feature: ' + required);
           }
+          for (const feature of ['Assessment Marking Studio', 'Course Alignment Checker', 'Research Evidence Assistant', 'Advanced Academic Analytics', 'Voice-Guided Workspace', 'Extended Pro']) {
+            if (!html.includes(feature)) throw new Error('Missing plan feature: ' + feature);
+          }
+          if (!html.includes('href="https://lecturenex.davoniumtech.com/"')) throw new Error('Workspace CTA must point to the application domain');
+          if (!html.includes('rel="canonical" href="https://www.lecturenex.davoniumtech.com/"')) throw new Error('Marketing website canonical URL is incorrect');
+          if (html.includes('id="theme"')) throw new Error('Theme toggle should not appear on the colourful combined-theme website');
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           if (manifest.display !== 'standalone' || !manifest.icons || manifest.icons.length < 2) throw new Error('PWA manifest is incomplete');
           for (const file of ['sw.js', 'icon-192.svg', 'icon-512.svg', 'privacy.html', 'terms.html', 'cookies.html']) {
             if (!fs.existsSync(file)) throw new Error('Missing required file: ' + file);
           }
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          if (!sw.includes('caches.open') || !sw.includes('/index.html')) throw new Error('Offline cache shell is incomplete');
           for (const file of ['privacy.html', 'terms.html', 'cookies.html']) {
             const doc = fs.readFileSync(file, 'utf8');
             if (!doc.includes('LECTURENEX') || !doc.includes('href="/"')) throw new Error('Documentation page incomplete: ' + file);
           }
-          console.log('JavaScript, six languages, single-page sections, policy pages and PWA files passed.');
+          const css = fs.readFileSync('experience.css', 'utf8');
+          if (!css.includes('prefers-reduced-motion') || !css.includes('@keyframes twinkle')) throw new Error('Motion accessibility or sparkle animation missing');
+          console.log('JavaScript, six languages, one-page sections, all plan tiers, documentation and PWA checks passed.');
           NODE
