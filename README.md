@@ -6,6 +6,9 @@ The public marketing website for **LECTURENEX — Your Academic Workspace**, dev
 
 - Marketing website: https://www.lecturenex.davoniumtech.com/
 - Academic workspace application: https://lecturenex.davoniumtech.com/
+- Corporate website: https://www.davoniumtech.com/
+
+The footer's “Developed by Davonium Technologies” attribution links to the corporate website.
 
 These are separate destinations. All **Open workspace** calls to action must point to the application host, not back to the marketing website.
 
