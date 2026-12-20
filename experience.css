@@ -84,10 +84,10 @@ h2{font-size:clamp(2.1rem,4.2vw,3.55rem);line-height:1.06;letter-spacing:-.065em
 .provider{padding:13px 18px;border:1px solid #e8e1f0;border-radius:99px;background:#fff;color:#595779;font-weight:800;font-size:.85rem;box-shadow:0 7px 20px #3d315008}
 .provider:nth-child(4n+1){border-color:#f9d9c9;color:#d56a44}.provider:nth-child(4n+2){border-color:#ded5ff;color:#7a61d2}.provider:nth-child(4n+3){border-color:#cceee7;color:#268f7d}.provider:nth-child(4n){border-color:#f6d3e1;color:#c45e8e}
 .note{max-width:800px;margin:25px auto 0;padding:15px 18px;border-radius:14px;background:#fff7e9;border:1px solid #f8e4bb;color:#7c6441;font-size:.84rem;line-height:1.6}
-.planGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:850px;margin:35px auto 0;text-align:left}
+.planGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1120px;margin:35px auto 0;text-align:left}
 .plan{padding:30px;border-radius:24px;background:#fff;border:1px solid #ece5df;box-shadow:var(--shadow)}
 .plan.pro{background:linear-gradient(145deg,#fff4e9,#fff 52%,#f5f0ff);border:1px solid #f3d6c2;position:relative;overflow:hidden}
-.plan.pro:after{content:"";position:absolute;width:140px;height:140px;right:-50px;top:-50px;border-radius:50%;background:radial-gradient(circle,#ffc85d99,transparent 68%)}
+.plan.pro:after{content:"";position:absolute;width:140px;height:140px;right:-50px;top:-50px;border-radius:50%;background:radial-gradient(circle,#ffc85d99,transparent 68%)}\n.plan.extended{background:linear-gradient(145deg,#edf9f7,#fff 48%,#f1edff);border-color:#d8e9e5;position:relative;overflow:hidden}.plan.extended:after{content:"";position:absolute;width:145px;height:145px;right:-55px;top:-55px;border-radius:50%;background:radial-gradient(circle,#55c7b477,transparent 68%)}.plan li{margin:.5rem 0}.plan li strong{color:#34304f}.planHint{color:#80758e;font-size:.83rem;line-height:1.6;font-weight:650}
 .plan h3{font-size:1.5rem;margin:12px 0}.plan ul{padding-left:20px;color:#66657a;line-height:1.9}
 .pill{display:inline-flex;padding:8px 13px;border-radius:99px;background:#f1edff;color:#715bc5;font-size:.75rem;font-weight:900}
 .pro .pill{background:#fff0d7;color:#b66b1e}
