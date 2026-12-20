@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "LECTURENEX — Your Academic Workspace",
+  "short_name": "LECTURENEX",
+  "description": "A thoughtful academic workspace for lecturers to plan, prepare, research and organise their work.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#fffdf9",
+  "theme_color": "#ff754a",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ]
+}
