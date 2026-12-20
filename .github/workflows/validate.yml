@@ -32,6 +32,7 @@ jobs:
             if (!html.includes(feature)) throw new Error('Missing plan feature: ' + feature);
           }
           if (!html.includes('href="https://lecturenex.davoniumtech.com/"')) throw new Error('Workspace CTA must point to the application domain');
+          if (!html.includes('class="company-link"') || !html.includes('href="https://www.davoniumtech.com/"')) throw new Error('Corporate attribution must link to the Davonium Technologies website');
           if (!html.includes('rel="canonical" href="https://www.lecturenex.davoniumtech.com/"')) throw new Error('Marketing website canonical URL is incorrect');
           if (html.includes('id="theme"')) throw new Error('Theme toggle should not appear on the colourful combined-theme website');
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
