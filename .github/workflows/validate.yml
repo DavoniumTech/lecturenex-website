@@ -25,7 +25,7 @@ jobs:
           for (const code of ['value="en"', 'value="ha"', 'value="ar"', 'value="es"', 'value="fr"', 'value="zh"']) {
             if (!html.includes(code)) throw new Error('Missing language selector option: ' + code);
           }
-          for (const required of ['id="home"', 'id="features"', 'id="how"', 'id="technology"', 'id="plans"', 'id="faq"', 'id="about"', 'id="resources"', 'id="contact"', 'id="install"', '/privacy.html', '/terms.html', '/cookies.html', '/manifest.webmanifest', '/sw.js', 'LECTURENEX']) {
+          for (const required of ['id="home"', 'id="features"', 'id="how"', 'id="technology"', 'id="plans"', 'id="faq"', 'id="about"', 'id="resources"', 'id="contact"', 'id="install"', '/privacy.html', '/terms.html', '/cookies.html', '/documentation.html', '/manifest.webmanifest', '/sw.js', 'LECTURENEX']) {
             if (!html.includes(required)) throw new Error('Missing website feature: ' + required);
           }
           for (const feature of ['Core academic workspace', 'English AI generation', 'Available academic organisation tools', 'Daily usage allowance shown in the app', 'Additional supported AI output languages', 'Expanded usage entitlements, subject to current plan rules', 'Additional premium capabilities as enabled in the app']) {
@@ -42,9 +42,9 @@ jobs:
           }
           const sw = fs.readFileSync('sw.js', 'utf8');
           if (!sw.includes('caches.open') || !sw.includes('/index.html')) throw new Error('Offline cache shell is incomplete');
-          for (const file of ['privacy.html', 'terms.html', 'cookies.html']) {
+          for (const file of ['privacy.html', 'terms.html', 'cookies.html', 'documentation.html']) {
             const doc = fs.readFileSync(file, 'utf8');
-            if (!doc.includes('LECTURENEX') || !doc.includes('href="/"')) throw new Error('Documentation page incomplete: ' + file);
+            if (!doc.includes('LECTURENEX') || !doc.includes('href="/"')) throw new Error('Documentation page incomplete: ' + file); if (file === 'documentation.html') { for (const section of ['id="overview"','id="getting-started"','id="create"','id="plans"','id="ai"','id="privacy"','id="contact"','https://www.davoniumtech.com/']) if (!doc.includes(section)) throw new Error('Public documentation missing: ' + section); if (/(SUPABASE_SERVICE_ROLE_KEY|DATABASE_URL|PRIVATE_KEY|BEGIN RSA PRIVATE KEY)/i.test(doc)) throw new Error('Private configuration must not appear in public documentation'); }
           }
           const css = fs.readFileSync('experience.css', 'utf8');
           if (!css.includes('prefers-reduced-motion') || !css.includes('@keyframes twinkle')) throw new Error('Motion accessibility or sparkle animation missing');
