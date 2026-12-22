@@ -33,7 +33,7 @@ Each use-case page has its own title, description, canonical URL, Open Graph met
 
 ## Product and pricing accuracy
 
-The public site describes the currently available Free access and upcoming Pro plan. Pro paid checkout and activation are not currently available. Do not describe planned capabilities as purchasable or active until confirmed in the application. Do not reintroduce an Extended Pro plan.
+The public site describes the currently available Free access and upcoming Pro plan. Pro paid checkout and activation are not currently available. Do not describe planned capabilities as purchasable or active until confirmed in the application. Keep the public plan model limited to Free and upcoming Pro.
 
 The site must not promise guaranteed search rankings, guaranteed AI outputs, verified citations, automatic final grading or fully offline AI generation. Academic content must be reviewed by the lecturer.
 
