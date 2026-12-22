@@ -63,6 +63,10 @@ The marketing site is hosted on the `www` subdomain. Keep the academic applicati
 - WhatsApp: +234 802 202 7903
 - Email: support@davoniumtech.com
 
+## Global discovery project
+
+The staged zero-paid-placement marketing and distribution plan is maintained in [GLOBAL_DISCOVERY_ROADMAP.md](GLOBAL_DISCOVERY_ROADMAP.md). Complete and verify the marketing website before beginning the separate sitemap, robots, search-console and directory-submission phases.
+
 ## SEO and discovery release sequence
 
 1. Finish and validate the marketing website and dedicated use-case pages.
