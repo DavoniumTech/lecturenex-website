@@ -315,3 +315,12 @@ h1,h2,h3,p,li,a,summary{overflow-wrap:anywhere}
 .featured-group a:hover,.featured-group a:focus-visible{transform:translateY(-3px);box-shadow:0 5px 0 #142e5b70,0 13px 20px #102a5545}
 .featured-track{animation-duration:12s}
 @media(prefers-reduced-motion:reduce){.featured-group a{transition:none}}
+
+
+/* Consistent, restrained depth across shared marketing sections. */
+.section.alt{background:linear-gradient(135deg,#f8faff 0%,#fff 52%,#f5f8ff 100%)}
+.card,.step{border-color:#dce4ef;background:linear-gradient(155deg,#fff 35%,#f8faff 100%);box-shadow:0 3px 0 #dbe3ef,0 12px 28px #233e6c12,inset 0 1px #fff}
+.card:hover,.step:hover{transform:translateY(-4px);box-shadow:0 5px 0 #dbe3ef,0 18px 32px #233e6c20}
+.step{transition:transform .25s,box-shadow .25s}
+.desk{box-shadow:0 5px 0 #cbd7e8,0 24px 55px #233e6c30,inset 0 1px #fff}
+@media(prefers-reduced-motion:reduce){.card,.step{transition:none}.card:hover,.step:hover{transform:none}}
