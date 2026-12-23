@@ -324,3 +324,15 @@ h1,h2,h3,p,li,a,summary{overflow-wrap:anywhere}
 .step{transition:transform .25s,box-shadow .25s}
 .desk{box-shadow:0 5px 0 #cbd7e8,0 24px 55px #233e6c30,inset 0 1px #fff}
 @media(prefers-reduced-motion:reduce){.card,.step{transition:none}.card:hover,.step:hover{transform:none}}
+
+
+/* Shared recognition badge geometry, matching the directory embed's 220 × 54 footprint. */
+.featured-group .brand-mark,.featured-group .directory-mark{display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 220px;width:220px;min-width:220px;height:54px;min-height:54px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;text-decoration:none;overflow:hidden}
+.featured-group .brand-mark:hover,.featured-group .directory-mark:hover,.featured-group .brand-mark:focus-visible,.featured-group .directory-mark:focus-visible{transform:none;box-shadow:none}
+.featured-group .brand-mark{gap:10px;padding:5px 12px;border-radius:8px;background:#fff;border:1px solid #dce3ed;color:#20213c;box-shadow:0 2px 5px #102a5525}
+.featured-group .brand-mark:hover,.featured-group .brand-mark:focus-visible{border-color:#8aa9d4}
+.featured-group .brand-mark img,.featured-group .brand-mark .company-monogram,.featured-group .app-mark img{display:block;flex:0 0 38px;width:38px;height:38px;object-fit:contain;border-radius:7px;background:transparent;box-shadow:none}
+.featured-group .brand-mark span{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;line-height:1;white-space:nowrap;color:#20213c;font-size:14px;font-weight:750;letter-spacing:-.025em}
+.featured-group .brand-mark small{display:block;margin:0;color:#66758b;font-size:9px;line-height:1;letter-spacing:.07em;font-weight:650}
+.featured-group .directory-mark img{display:block;width:220px;height:54px;max-width:none;object-fit:contain;filter:none}
+@media(max-width:580px){.featured-group .brand-mark,.featured-group .directory-mark{flex-basis:220px;width:220px;min-width:220px;height:54px;min-height:54px}.featured-group .brand-mark img,.featured-group .brand-mark .company-monogram,.featured-group .app-mark img{width:38px;height:38px}.featured-group .directory-mark img{width:220px;height:54px}}
