@@ -306,3 +306,12 @@ h1,h2,h3,p,li,a,summary{overflow-wrap:anywhere}
 /* Reuse the official Davonium mark from the company site without changing it. */
 .featured-group .company-monogram{display:block;width:36px;height:36px;border:0;background:transparent;box-shadow:none;border-radius:0;object-fit:contain}
 @media(max-width:580px){.featured-group .company-monogram{width:32px;height:32px}}
+
+
+/* Quiet dimensional finish: remove decorative snow entirely, including legacy layers. */
+.site-snow,.site-snow::before,.site-snow::after{display:none!important;animation:none!important;filter:none!important;background:none!important}
+.featured-strip{background:linear-gradient(135deg,#204c91 0%,#2d61a7 48%,#204981 100%);border:0;box-shadow:inset 0 1px #ffffff30,inset 0 -1px #102d5840;padding:34px 0 40px}
+.featured-group a{background:linear-gradient(145deg,#fff,#f2f6fc);border:1px solid #fff;border-radius:10px;box-shadow:0 3px 0 #142e5b80,0 9px 16px #102a5535,inset 0 1px #fff;transform:none;transition:transform .2s ease,box-shadow .2s ease}
+.featured-group a:hover,.featured-group a:focus-visible{transform:translateY(-3px);box-shadow:0 5px 0 #142e5b70,0 13px 20px #102a5545}
+.featured-track{animation-duration:12s}
+@media(prefers-reduced-motion:reduce){.featured-group a{transition:none}}
