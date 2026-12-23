@@ -5,4 +5,3 @@ node_modules/
 *.md
 wrangler.jsonc
 .assetsignore
-_headers
