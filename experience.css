@@ -180,3 +180,25 @@ h1,h2,h3,p,li,a,summary{overflow-wrap:anywhere}
 .plan.pro .rankMedal.gold{background:linear-gradient(145deg,#ffe28b,#d99524);color:#70420e}
 @media(max-width:820px){.planGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.planGrid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Prominent SaaSBottle recognition strip with a seamless, accessible marquee. */
+.featured-strip{position:relative;overflow:hidden;padding:54px 0 58px;background:linear-gradient(115deg,#f5f1ff 0%,#fffaf3 52%,#eaf8f6 100%);border-bottom:1px solid #eee7f1}
+.featured-wrap{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr);align-items:center;gap:34px}
+.featured-heading .kicker{margin-bottom:8px}.featured-heading h2{font-size:clamp(1.9rem,3vw,2.65rem);margin:4px 0 8px}.featured-heading .sub{font-size:.92rem;margin:0}
+.featured-marquee{min-width:0;overflow:hidden;border:1px solid #e7e0f0;border-radius:22px;background:#fff;padding:20px 0;box-shadow:0 14px 38px #38294d0c}
+.featured-track{display:flex;width:max-content;align-items:center;animation:featured-marquee 26s linear infinite;will-change:transform}
+.featured-group{display:flex;flex:0 0 auto;align-items:center;gap:24px;padding:0 34px}
+.featured-group a{display:inline-flex;align-items:center;justify-content:center;min-width:220px;min-height:54px}
+.featured-group img{display:block;width:220px;height:54px;object-fit:contain}
+.featured-group span{color:#67627c;font-size:.85rem;font-weight:750;white-space:nowrap}
+.featured-marquee:hover .featured-track,.featured-marquee:focus-within .featured-track{animation-play-state:paused}
+@keyframes featured-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:820px){.featured-wrap{grid-template-columns:1fr;gap:18px}.featured-heading{text-align:center}.featured-heading .sub{margin-inline:auto}}
+@media(max-width:580px){.featured-strip{padding:42px 0}.featured-marquee{padding:15px 0;border-radius:17px}.featured-group{gap:16px;padding:0 22px}.featured-group span{font-size:.78rem}}
+/* Subtle, year-round snowfall-like ambient motion; decorative and click-through safe. */
+.site-snow{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden;opacity:.34;mix-blend-mode:soft-light}
+.site-snow::before,.site-snow::after{content:"";position:absolute;inset:-120% 0 0;background-repeat:repeat;background-image:radial-gradient(2px 2px at 24px 38px,rgba(117,137,184,.7) 98%,transparent),radial-gradient(1.5px 1.5px at 112px 94px,rgba(255,255,255,.95) 98%,transparent),radial-gradient(2px 2px at 176px 152px,rgba(125,154,190,.6) 98%,transparent);background-size:220px 220px;animation:site-snowfall 24s linear infinite}
+.site-snow::after{opacity:.55;background-size:310px 310px;background-position:70px 110px;animation-duration:34s;animation-direction:reverse}
+@keyframes site-snowfall{from{transform:translate3d(0,-3%,0)}to{transform:translate3d(18px,18%,0)}}
+@media(prefers-reduced-motion:reduce){.site-snow{display:none}.featured-track{animation:none;transform:none}}
