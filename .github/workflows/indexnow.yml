@@ -1,0 +1,74 @@
+name: IndexNow URL notifications
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify-search-engines:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Submit changed pages to IndexNow
+        env:
+          INDEXNOW_KEY: b7f2a91c-6d4e-4a83-9f15-2c8e6d0a73b1
+          SITE_HOST: www.lecturenex.davoniumtech.com
+          FULL_SUBMISSION: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.request, urllib.error
+          host = os.environ["SITE_HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+          base = f"https://{host}"
+          if os.environ.get("FULL_SUBMISSION") == "true":
+              with open("sitemap.xml", encoding="utf-8") as f:
+                  import re
+                  urls = re.findall(r"<loc>(.*?)</loc>", f.read())
+          else:
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only", "HEAD^", "HEAD"], text=True
+              ).splitlines()
+              urls = []
+              for path in changed:
+                  if path == "index.html":
+                      urls.append(base + "/")
+                  elif path.endswith(".html") and "/" not in path:
+                      urls.append(base + "/" + path)
+                  elif path == "sitemap.xml":
+                      with open("sitemap.xml", encoding="utf-8") as f:
+                          import re
+                          urls.extend(re.findall(r"<loc>(.*?)</loc>", f.read()))
+              urls = list(dict.fromkeys(urls))
+          if not urls:
+              print("No public HTML URLs changed; nothing to submit.")
+              raise SystemExit(0)
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": f"{base}/{key}.txt",
+              "urlList": urls
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  print(f"IndexNow accepted {len(urls)} URL(s): HTTP {response.status}")
+          except urllib.error.HTTPError as error:
+              print(f"IndexNow request failed: HTTP {error.code}: {error.read().decode(errors='replace')}")
+              raise
+          PY
