@@ -1,43 +1,49 @@
 # LECTURENEX — Official Marketing Website
 
-The public marketing website for **LECTURENEX — Your Academic Workspace**, developed by Davonium Technologies.
+The public marketing website for **LECTURENEX**, an AI-assisted academic workspace developed by Davonium Technologies.
 
-## Domains
+## Official destinations
 
 - Marketing website: https://www.lecturenex.davoniumtech.com/
 - Academic workspace application: https://lecturenex.davoniumtech.com/
 - Corporate website: https://www.davoniumtech.com/
 
-The footer's “Developed by Davonium Technologies” attribution links to the corporate website.
+These are separate destinations. All **Open workspace** calls to action must point to the non-`www` application host. The LECTURENEX footer attribution links to the corporate website. Do not modify the corporate website as part of work in this repository.
 
-These are separate destinations. All **Open workspace** calls to action must point to the application host, not back to the marketing website.
+## Marketing website structure
 
-## Website experience
+The homepage is a responsive, multilingual long-form experience with anchored sections for product introduction, features, academic workflow, responsible AI use, plans, FAQs, about, resources and contact.
 
-The marketing website is a single long-form page with anchored sections:
+Dedicated search-intent landing pages:
 
-- Home and product introduction
-- Academic workflow and features
-- How it works
-- Academic support and responsible AI use
-- Free, Pro and Extended Pro plan overview
-- Frequently asked questions
-- About LECTURENEX
-- Contact and support
+- `/ai-lesson-planner.html` — AI lesson planning for university lecturers.
+- `/ai-lecture-notes.html` — academic lecture-note preparation.
+- `/ai-presentation-generator.html` — academic presentations and editable PowerPoint exports.
+- `/academic-assessment-tools.html` — assessment preparation and marking guidance.
+- `/for-university-lecturers.html` — the lecturer-focused academic workspace overview.
 
-Privacy, terms and browser-storage documentation are separate standalone pages:
+Supporting pages:
 
+- `/documentation.html`
 - `/privacy.html`
 - `/terms.html`
 - `/cookies.html`
 
+Each use-case page has its own title, description, canonical URL, Open Graph metadata, semantic content, internal links and WebPage structured data. The homepage identifies the website, publisher and LECTURENEX software application using JSON-LD.
+
+## Product and pricing accuracy
+
+The public site describes the currently available Free access and upcoming Pro plan. Pro paid checkout and activation are not currently available. Do not describe planned capabilities as purchasable or active until confirmed in the application. Keep the public plan model limited to Free and upcoming Pro.
+
+The site must not promise guaranteed search rankings, guaranteed AI outputs, verified citations, automatic final grading or fully offline AI generation. Academic content must be reviewed by the lecturer.
+
 ## Languages and accessibility
 
-The interface includes English, Hausa, Arabic, Spanish, French and Simplified Chinese. Arabic switches the document to right-to-left direction. The site uses system fonts, responsive CSS, keyboard focus states and reduced-motion support.
+The homepage interface includes English, Hausa, Arabic, Spanish, French and Simplified Chinese. Arabic switches the document to right-to-left direction. The site uses system fonts, responsive layouts, keyboard focus states and reduced-motion support. Dedicated SEO pages are currently authored in English.
 
 ## Installable website (PWA)
 
-The site includes a web app manifest, install icons, a service worker and a small offline cache for the website shell and documentation pages. Visitors can use **Install app** when their browser supports installation. AI generation and the separate academic workspace still require internet access.
+The site includes a web app manifest, install icons, a service worker and an offline cache for the website shell, documentation and the five academic discovery landing pages. Offline caching of marketing content does not make the separate AI workspace or generation features available offline.
 
 ## Deployment
 
@@ -57,15 +63,25 @@ The marketing site is hosted on the `www` subdomain. Keep the academic applicati
 - WhatsApp: +234 802 202 7903
 - Email: support@davoniumtech.com
 
-## Policy review
+## Global discovery project
 
-The public website policies describe the marketing website and distinguish it from the academic application. Before public launch, review the policy wording against the final hosting configuration and the application's actual data practices. The website policy pages are not a substitute for the application's in-app privacy notice or legal advice.
+The staged zero-paid-placement marketing and distribution plan is maintained in [GLOBAL_DISCOVERY_ROADMAP.md](GLOBAL_DISCOVERY_ROADMAP.md). Complete and verify the marketing website before beginning the separate sitemap, robots, search-console and directory-submission phases.
+
+## SEO and discovery release sequence
+
+1. Finish and validate the marketing website and dedicated use-case pages.
+2. Verify canonical URLs, structured data, internal links, accessibility and mobile layouts.
+3. Add and validate `robots.txt` and `sitemap.xml` in the separate technical SEO phase.
+4. Verify the domain in Google Search Console and Bing Webmaster Tools.
+5. Submit LECTURENEX to relevant free directories and track approval, referrals and conversions.
+6. Keep all public product claims aligned with the live application.
 
 ## Final release checks
 
-- Verify all six translations with fluent speakers.
-- Test all anchor navigation and standalone policy links.
+- Verify all six homepage translations with fluent speakers.
+- Test navigation, page links, canonical URLs and structured data.
 - Test install and offline behaviour on Android Chrome and iOS Safari.
 - Test mobile, tablet and desktop layouts.
-- Verify the app link opens the non-`www` academic application.
-- Confirm HTTPS, canonical URL, sitemap and Cloudflare Pages production deployment.
+- Verify all app links open the non-`www` academic application.
+- Confirm HTTPS and Cloudflare Pages production deployment.
+- Review public policy wording against the actual hosting configuration and application data practices.

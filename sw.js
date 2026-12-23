@@ -1,5 +1,5 @@
-const CACHE="lecturenex-site-v4";
-const SHELL=["/","/index.html","/experience.css?v=3","/manifest.webmanifest","/favicon.svg","/icon-192.svg","/icon-512.svg","/privacy.html","/terms.html","/cookies.html","/documentation.html"];
+const CACHE="lecturenex-site-v5";
+const SHELL=["/","/index.html","/experience.css?v=3","/manifest.webmanifest","/favicon.svg","/icon-192.svg","/icon-512.svg","/privacy.html","/terms.html","/cookies.html","/documentation.html","/ai-lesson-planner.html","/ai-lecture-notes.html","/ai-presentation-generator.html","/academic-assessment-tools.html","/for-university-lecturers.html"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });

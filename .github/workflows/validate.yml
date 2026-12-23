@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate scripts, links, plan content and PWA
+      - name: Validate scripts, SEO landing pages, structured data, links and PWA
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -34,6 +34,19 @@ jobs:
           if (!html.includes('href="https://lecturenex.davoniumtech.com/"')) throw new Error('Workspace CTA must point to the application domain');
           if (!html.includes('class="company-link"') || !html.includes('href="https://www.davoniumtech.com/"')) throw new Error('Corporate attribution must link to the Davonium Technologies website');
           if (!html.includes('rel="canonical" href="https://www.lecturenex.davoniumtech.com/"')) throw new Error('Marketing website canonical URL is incorrect');
+          if (!html.includes('application/ld+json') || !html.includes('"@type":"SoftwareApplication"')) throw new Error('Homepage software structured data is missing');
+          const landingPages = ['ai-lesson-planner.html','ai-lecture-notes.html','ai-presentation-generator.html','academic-assessment-tools.html','for-university-lecturers.html'];
+          for (const file of landingPages) {
+            if (!fs.existsSync(file)) throw new Error('Missing SEO landing page: ' + file);
+            const page = fs.readFileSync(file, 'utf8');
+            if (!page.includes('<title>') || !page.includes('name="description"') || !page.includes('rel="canonical"')) throw new Error('SEO metadata incomplete: ' + file);
+            if (!page.includes('application/ld+json') || !page.includes('"@type":"WebPage"')) throw new Error('WebPage structured data missing: ' + file);
+            if (!page.includes('https://lecturenex.davoniumtech.com/')) throw new Error('Landing page CTA must use the app domain: ' + file);
+            if (!page.includes('href="/"') || !page.includes('LECTURENEX')) throw new Error('Landing page navigation or brand missing: ' + file);
+          }
+          for (const route of landingPages) {
+            if (!html.includes('/' + route)) throw new Error('Homepage discovery links missing: ' + route);
+          }
           if (html.includes('id="theme"')) throw new Error('Theme toggle should not appear on the colourful combined-theme website');
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           if (manifest.display !== 'standalone' || !manifest.icons || manifest.icons.length < 2) throw new Error('PWA manifest is incomplete');
