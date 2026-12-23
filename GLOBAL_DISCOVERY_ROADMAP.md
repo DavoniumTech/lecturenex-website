@@ -153,9 +153,12 @@ The LECTURENEX application itself is a separate later workstream. Do not mix app
 - [x] Include landing pages in the website PWA cache.
 - [x] Extend website CI validation.
 - [x] Update marketing-site documentation.
-- [ ] Obtain successful GitHub Actions validation.
-- [ ] Review and merge the marketing-site PR.
-- [ ] Confirm Cloudflare Pages production deployment and public page responses.
-- [ ] Begin the separate robots.txt and XML sitemap phase.
-- [ ] Verify Google and Bing indexing tools.
-- [ ] Start the free directory submission tracker.
+- [x] Obtain successful GitHub Actions validation for the website foundation.
+- [x] Review and merge the marketing-site PR #2 into main (23 December 2026).
+- [x] Confirm the owner-reported Cloudflare production deployment after merge; public URL checks remain to be independently recorded.
+- [x] Audit robots.txt: it allows public crawling and references the canonical XML sitemap.
+- [x] Update sitemap.xml to include all five SEO landing pages, the homepage, product documentation and the three public legal-information pages.
+- [ ] Validate the deployed robots.txt and sitemap.xml over HTTPS and confirm every listed URL returns HTTP 200.
+- [ ] Verify the domain in Google Search Console and submit the sitemap.
+- [ ] Verify the domain in Bing Webmaster Tools and submit the sitemap / configure IndexNow.
+- [ ] Start the free directory submission tracker and submit only where standard listings are genuinely free.
